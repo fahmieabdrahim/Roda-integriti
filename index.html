@@ -8,19 +8,18 @@
 
     <style>
         :root {
-            --wheel-size: min(450px, 58vw, calc(100dvh - 290px));
+            --wheel-size: min(410px, 50vw, calc(100dvh - 305px));
         }
 
-	/* Tablet / iPad */
+        /* Tablet / iPad */
         @media (max-width: 1024px) {
-            :root { --wheel-size: min(450px, 54vw, calc(100dvh - 360px)); }
+            :root { --wheel-size: min(400px, 52vw, calc(100dvh - 340px)); }
         }
 
-	/* Telefon Bimbit */
+        /* Telefon Bimbit */
         @media (max-width: 600px) {
-            :root { --wheel-size: min(88vw, calc(100dvh - 220px)); }
+            :root { --wheel-size: min(82vw, calc(100dvh - 250px)); }
         }
-
 
         * {
             margin: 0;
@@ -53,14 +52,14 @@
             flex-direction: column;
             justify-content: center;
             align-items: center;
-            padding: 10px 15px 58px;
+            padding: clamp(16px, 3vh, 32px) clamp(20px, 4vw, 48px) clamp(56px, 8vh, 76px);
             overflow: hidden;
         }
 
         .settings-icon {
             position: fixed;
-            top: 20px;
-            right: 20px;
+            top: clamp(14px, 2.5vh, 24px);
+            right: clamp(14px, 2.5vw, 24px);
             z-index: 90;
             background: transparent;
             border: none;
@@ -84,7 +83,7 @@
             flex-direction: column;
             align-items: center;
             width: 100%;
-            max-width: 900px;
+            max-width: min(860px, 92vw);
             max-height: 100%;
             text-align: center;
         }
@@ -94,15 +93,16 @@
             flex-direction: column; 
             align-items: center; 
             justify-content: center; 
-            gap: 5px; 
+            gap: 4px; 
             margin-bottom: 4px; 
             width: 100%;
             text-align: center; 
         }
         
         .logo {
-            max-height: clamp(42px, 9vh, 78px);
+            max-height: clamp(38px, 7.5vh, 68px);
             width: auto;
+            max-width: 100%;
             object-fit: contain;
             filter: drop-shadow(0 0 12px rgba(255,215,0,0.4));
         }
@@ -113,34 +113,41 @@
             align-items: center;
             text-align: center;
             width: 100%;
+            padding: 0 8px;
         }
 
         h1 { 
             font-family: 'Rye', serif;
             color: #ffd700; 
-            font-size: clamp(1.35rem, 4.5vw, 2.2rem); 
+            font-size: clamp(1.2rem, 3.4vw, 2rem); 
             text-shadow: 0 0 12px rgba(0,0,0,0.9), 2px 2px 0px #332700; 
             font-weight: 400; 
-            letter-spacing: 1px; 
+            letter-spacing: 0.8px; 
             text-transform: uppercase; 
-            margin-bottom: 2px; 
+            margin-bottom: 2px;
+            max-width: 100%;
+            line-height: 1.2;
         }
 
         p {
-            font-size: clamp(0.95rem, 2.3vw, 1.15rem);
+            font-size: clamp(0.85rem, 1.8vw, 1.08rem);
             color: #e0e0e0;
             margin-bottom: 6px;
             text-shadow: 0 1px 4px rgba(0,0,0,0.9);
-            padding: 0 10px;
+            padding: 0 12px;
             font-weight: 600;
+            max-width: 100%;
+            line-height: 1.35;
         }
 
         .wheel-container { 
             position: relative; 
             display: inline-block; 
-            margin: 4px 0 7px 0; 
+            margin: 6px 0 8px 0; 
             width: var(--wheel-size); 
-            height: var(--wheel-size); 
+            height: var(--wheel-size);
+            min-width: 170px;
+            min-height: 170px;
         }
 
         @keyframes pulseGlow {
@@ -150,9 +157,9 @@
                 filter: blur(8px);
             }
             50% {
-                transform: scale(1.12);
+                transform: scale(1.08);
                 opacity: 0.85;
-                filter: blur(15px);
+                filter: blur(14px);
             }
             100% {
                 transform: scale(0.95);
@@ -164,10 +171,10 @@
         .wheel-container::before {
             content: '';
             position: absolute;
-            top: -30px;
-            left: -30px;
-            right: -30px;
-            bottom: -30px;
+            top: -18px;
+            left: -18px;
+            right: -18px;
+            bottom: -18px;
             border-radius: 50%;
             background: radial-gradient(
                 circle,
@@ -213,17 +220,18 @@
             background: linear-gradient(135deg, #ffd700, #b8860b); 
             color: #111111;
             border: none; 
-            padding: clamp(10px, 1.8vh, 16px) clamp(22px, 4vw, 45px); 
-            font-size: clamp(0.9rem, 2.2vw, 1.25rem); 
+            padding: clamp(9px, 1.5vh, 14px) clamp(20px, 3.5vw, 40px); 
+            font-size: clamp(0.85rem, 1.9vw, 1.15rem); 
             font-weight: bold; 
             border-radius: 50px;
             cursor: pointer;
             transition: 0.3s; 
             box-shadow: 0 6px 20px rgba(0,0,0,0.8); 
-            width: 100%;
-            max-width: 420px; 
+            width: auto;
+            min-width: min(260px, 85vw);
+            max-width: min(400px, 88vw); 
             text-transform: uppercase;
-            letter-spacing: 1.5px;
+            letter-spacing: 1.2px;
         }
 
         .btn-main:hover {
@@ -251,22 +259,23 @@
             justify-content: center;
             align-items: center;
             z-index: 100;
-            padding: 20px;
+            padding: 18px;
             backdrop-filter: blur(6px);
         }
 
         .modal-content {
             background: #141414;
-            padding: clamp(20px, 3vw, 30px);
+            padding: clamp(18px, 2.8vw, 28px);
             border-radius: 20px;
             width: 100%;
-            max-width: 480px;
+            max-width: 540px;
+            max-height: 90dvh;
+            overflow-y: auto;
             text-align: center;
             border: 2px solid #ffd700;
             box-shadow: 0 15px 40px rgba(0,0,0,0.9);
             animation: popIn 0.3s ease;
             position: relative;
-            overflow: hidden;
         }
 
         @keyframes popIn {
@@ -314,21 +323,26 @@
             transform: translateY(-2px);
         }
 
+        .settings-scroll-body {
+            max-height: 58dvh;
+            overflow-y: auto;
+            padding-right: 6px;
+            margin-bottom: 12px;
+            text-align: left;
+        }
+
         .mode-options {
             display: flex;
             flex-direction: column;
-            gap: 10px;
-            margin: 10px 0;
+            gap: 8px;
+            margin: 8px 0 12px;
             text-align: left;
-            max-height: 35vh;
-            overflow-y: auto;
-            padding-right: 4px;
         }
 
         .mode-card {
             background: rgba(20, 20, 20, 0.8);
             border: 2px solid rgba(255, 215, 0, 0.25);
-            padding: 10px 12px;
+            padding: 9px 12px;
             border-radius: 10px;
             cursor: pointer;
             transition: 0.2s;
@@ -350,14 +364,8 @@
 
         .mode-card h4 {
             color: #ffd700;
-            font-size: 0.95rem;
-            margin-bottom: 2px;
-        }
-
-        .mode-card p {
-            font-size: 0.78rem;
-            color: #ccc;
-            margin: 0;
+            font-size: 0.92rem;
+            margin-bottom: 0;
         }
 
         .mode-radio {
@@ -380,6 +388,68 @@
             border-radius: 50%;
         }
 
+        .how-to-play-box {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 215, 0, 0.3);
+            border-radius: 10px;
+            padding: 10px 12px;
+            margin-top: 6px;
+            margin-bottom: 8px;
+            text-align: left;
+            font-size: 0.8rem;
+            line-height: 1.45;
+            color: #e6e6e6;
+        }
+
+        .how-to-play-title {
+            color: #ffd700;
+            font-weight: 700;
+            font-size: 0.86rem;
+            margin-bottom: 6px;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+        }
+
+        .how-to-play-step-title {
+            color: #ffd700;
+            font-weight: 700;
+            margin-top: 6px;
+        }
+
+        .how-to-play-step-desc {
+            color: #d6d6d6;
+            margin-bottom: 4px;
+        }
+
+        .how-to-play-warning-title {
+            color: #ffdf5e;
+            font-weight: 700;
+            margin-top: 8px;
+            margin-bottom: 3px;
+        }
+
+        .how-to-play-list {
+            padding-left: 16px;
+            margin-bottom: 6px;
+        }
+
+        .how-to-play-list li {
+            margin-bottom: 3px;
+        }
+
+        .how-to-play-closing {
+            margin-top: 6px;
+            color: #fff;
+            font-weight: 600;
+        }
+
+        .how-to-play-tagline {
+            color: #ffd700;
+            font-weight: 800;
+            letter-spacing: 0.5px;
+            margin-top: 2px;
+        }
+
         .confetti {
             position: absolute;
             width: 8px;
@@ -396,16 +466,16 @@
 
         footer {
             position: fixed;
-            bottom: 20px;
+            bottom: clamp(10px, 2vh, 18px);
             left: 0;
             width: 100%;
             box-sizing: border-box;
             text-align: center;
-            font-size: 0.8rem;
+            font-size: clamp(0.68rem, 1.4vw, 0.8rem);
             color: #ffd700;
             font-weight: normal;
             background: transparent;
-            padding: 8px 15px;
+            padding: 6px 16px;
             z-index: 80;
             backdrop-filter: blur(4px);
             line-height: 1.4;
@@ -417,8 +487,8 @@
 
         @media (max-width: 600px) {
             body {
-                padding-left: 10px;
-                padding-right: 10px;
+                padding-left: 12px;
+                padding-right: 12px;
             }
 
             .settings-icon {
@@ -427,9 +497,9 @@
             }
 
             footer {
-                font-size: 0.72rem;
+                font-size: 0.7rem;
                 padding: 6px 12px;
-                line-height: 1.5;
+                line-height: 1.45;
             }
             footer span {
                 display: block;
@@ -479,7 +549,7 @@
             <canvas id="wheel" width="500" height="500"></canvas>
         </div>
 
-        <button id="spin-action-btn" class="btn-main" style="margin-top: 15px;" onclick="spinWheelAction()">
+        <button id="spin-action-btn" class="btn-main" style="margin-top: clamp(8px, 1.4vh, 14px);" onclick="spinWheelAction()">
             PUTAR RODA SEKARANG
         </button>
     </div>
@@ -493,34 +563,67 @@
 <!-- MODAL TETAPAN MOD & STOK -->
 <div id="modal-settings" class="modal">
     <div class="modal-content">
-        <h2 style="color:#ffd700; margin-bottom:6px; font-size: 1.3rem;">Tetapan Roda Integriti</h2>
-        <p style="font-size: 0.85rem; color:#ccc; margin-bottom:6px; text-align: left;">1. Pilih Kumpulan Sasaran:</p>
+        <h2 style="color:#ffd700; margin-bottom:8px; font-size: 1.25rem;">Tetapan Roda Integriti</h2>
 
-        <div class="mode-options">
-            <div class="mode-card" id="card-pelajar" onclick="selectMode('pelajar')">
-                <div><h4>Pelajar Sekolah Rendah</h4></div>
-                <div class="mode-radio"></div>
+        <div class="settings-scroll-body">
+            <p style="font-size: 0.85rem; color:#ccc; margin-bottom:4px; text-align: left; padding-left: 0;">1. Pilih Kumpulan Sasaran:</p>
+
+            <div class="mode-options">
+                <div class="mode-card" id="card-pelajar" onclick="selectMode('pelajar')">
+                    <div><h4>Pelajar Sekolah Rendah</h4></div>
+                    <div class="mode-radio"></div>
+                </div>
+                <div class="mode-card" id="card-penjawat_awam" onclick="selectMode('penjawat_awam')">
+                    <div><h4>Penjawat Awam</h4></div>
+                    <div class="mode-radio"></div>
+                </div>
+                <div class="mode-card" id="card-awam" onclick="selectMode('awam')">
+                    <div><h4>Orang Awam / Sektor Swasta</h4></div>
+                    <div class="mode-radio"></div>
+                </div>
             </div>
-            <div class="mode-card" id="card-penjawat_awam" onclick="selectMode('penjawat_awam')">
-                <div><h4>Penjawat Awam</h4></div>
-                <div class="mode-radio"></div>
-            </div>
-            <div class="mode-card" id="card-awam" onclick="selectMode('awam')">
-                <div><h4>Orang Awam / Sektor Swasta</h4></div>
-                <div class="mode-radio"></div>
+
+            <p style="font-size: 0.85rem; color:#ccc; margin: 8px 0 6px 0; text-align:left; padding-left: 0;">2. Nama Hadiah & Stok: Boleh Edit</p>
+            <div id="stock-inputs-container" style="display: flex; flex-direction: column; gap: 6px; margin-bottom: 12px; text-align: left;"></div>
+
+            <p style="font-size: 0.85rem; color:#ccc; margin: 8px 0 4px 0; text-align:left; padding-left: 0;">3. Cara Bermain Roda Integriti:</p>
+            <div class="how-to-play-box">
+                <div class="how-to-play-title">CARA BERMAIN RODA INTEGRITI</div>
+
+                <div class="how-to-play-step-title">1. Putar Roda</div>
+                <div class="how-to-play-step-desc">2. Klik butang PUTAR RODA SEKARANG untuk memulakan permainan. Roda akan berhenti secara rawak pada salah satu hadiah yang tersedia.</div>
+
+                <div class="how-to-play-step-title">3. Jawab Soalan Integriti</div>
+                <div class="how-to-play-step-desc">4. Selepas roda berhenti, satu soalan integriti akan dipaparkan. Pilih jawapan yang paling tepat.</div>
+
+                <div class="how-to-play-step-title">5. Jika Jawapan Betul</div>
+                <div class="how-to-play-step-desc">6. Tahniah! Anda layak menerima hadiah yang ditunjukkan pada skrin.</div>
+
+                <div class="how-to-play-step-title">7. Tebus Hadiah</div>
+                <div class="how-to-play-step-desc">8. Klik butang TEBUS HADIAH untuk mengesahkan penebusan hadiah. Stok hadiah hanya akan ditolak selepas butang ini ditekan.</div>
+
+                <div class="how-to-play-step-title">9. Jika Tidak Mahu Menebus</div>
+                <div class="how-to-play-step-desc">10. Klik SELESAI untuk menamatkan permainan tanpa menebus hadiah. Stok hadiah tidak akan ditolak.</div>
+
+                <div class="how-to-play-warning-title">PERINGATAN</div>
+                <ul class="how-to-play-list">
+                    <li>Setiap putaran menawarkan peluang untuk memenangi hadiah berdasarkan stok yang masih tersedia.</li>
+                    <li>Hadiah yang telah habis stok tidak akan ditawarkan dalam putaran seterusnya.</li>
+                    <li>Pastikan penebusan hadiah dibuat sebelum meninggalkan skrin kemenangan.</li>
+                </ul>
+
+                <div class="how-to-play-closing">Selamat mencuba dan bersama-sama membudayakan integriti.</div>
+                <div class="how-to-play-tagline">PUTAR &amp; BANTERAS RASUAH!</div>
             </div>
         </div>
-
-        <p style="font-size: 0.85rem; color:#ccc; margin: 8px 0 4px 0; text-align:left;">2. Nama Hadiah & Stok: Boleh Edit</p>
-        <div id="stock-inputs-container" style="display: flex; flex-direction: column; gap: 6px; margin-bottom: 12px; text-align: left; max-height: 22vh; overflow-y: auto; padding-right: 4px;"></div>
 
         <div style="display: flex; gap: 8px;">
-            <button class="btn-main" style="flex: 1; padding:12px; font-size:1rem; background:#333; color:#fff;" onclick="closeSettingsModal()">Batal</button>
-            <button class="btn-main" style="flex: 1; padding:12px; font-size:1rem;" onclick="saveSettings()">Simpan</button>
+            <button class="btn-main" style="flex: 1; min-width: 0; padding:11px; font-size:0.95rem; background:#333; color:#fff;" onclick="closeSettingsModal()">Batal</button>
+            <button class="btn-main" style="flex: 1; min-width: 0; padding:11px; font-size:0.95rem;" onclick="saveSettings()">Simpan</button>
         </div>
 
-        <div style="font-size: 0.75rem; color: #ffd700; opacity: 0.45; text-align: center; margin-top: 15px;">
-            Dibangunkan oleh Bahagian Pendidikan Masyarakat (PENMAS)</a>
+        <div style="font-size: 0.75rem; color: #ffd700; opacity: 0.45; text-align: center; margin-top: 14px;">
+            Dibangunkan oleh Bahagian Pendidikan Masyarakat (PENMAS)
         </div>
     </div>
 </div>
@@ -531,7 +634,7 @@
         <h2 style="color:#ffd700; margin-bottom:8px; font-size: 1.4rem;">UJIAN MINDA INTEGRITI</h2>
         <div class="quiz-box">
             <h3 id="segment-title" style="color:#ffd700; margin-bottom:6px; font-size:1.05rem;">Hadiah</h3>
-            <p id="question-text" style="font-size: 1rem; color:#fff; margin-bottom:0; line-height: 1.4;">Soalan...</p>
+            <p id="question-text" style="font-size: 1rem; color:#fff; margin-bottom:0; line-height: 1.4; padding-left: 0;">Soalan...</p>
         </div>
         <p style="font-size:0.85rem; color:#ccc; margin-bottom: 10px;">Pilih jawapan yang tepat di bawah:</p>
         <div id="answers-container" class="answers-container"></div>
@@ -547,8 +650,8 @@
             <h3 id="prize-won" style="color:#ffd700; font-size:1.4rem;">Hadiah</h3>
         </div>
         <div style="display: flex; gap: 10px;">
-            <button class="btn-main" style="flex: 1; padding:12px; font-size:1rem; background:#ffd700; color:#111;" onclick="redeemPrize()">TEBUS HADIAH</button>
-            <button class="btn-main" style="flex: 1; padding:12px; font-size:1rem; background:#333; color:#fff;" onclick="resetGame()">SELESAI</button>
+            <button class="btn-main" style="flex: 1; min-width: 0; padding:12px; font-size:1rem; background:#ffd700; color:#111;" onclick="redeemPrize()">TEBUS HADIAH</button>
+            <button class="btn-main" style="flex: 1; min-width: 0; padding:12px; font-size:1rem; background:#333; color:#fff;" onclick="resetGame()">SELESAI</button>
         </div>
     </div>
 </div>
@@ -558,7 +661,7 @@
     <div class="modal-content">
         <h2 style="color: #ffcc00; margin-bottom:10px; font-size: 1.6rem;">❌ CUBA LAGI!</h2>
         <p style="font-size:1.05rem; color:#ccc; margin-bottom:20px; line-height: 1.4;">Maaf, jawapan anda kurang tepat. Terima kasih kerana menyokong kempen integriti SPRM!</p>
-        <button class="btn-main" style="width:100%; padding:14px; font-size:1.1rem; background:#333; color:#fff;" onclick="resetGame()">SELESAI / SETERUSNYA</button>
+        <button class="btn-main" style="width:100%; max-width:none; padding:14px; font-size:1.1rem; background:#333; color:#fff;" onclick="resetGame()">SELESAI / SETERUSNYA</button>
     </div>
 </div>
 
@@ -744,7 +847,7 @@
         { q: "Bolehkah orang awam merakam perbualan cubaan meminta rasuah sebagai bahan bukti untuk diserah kepada SPRM?", options: ["A. Ya, rakaman bukti membantu pihak berkuasa melengkapkan siasatan kes rasuah", "B. Dilarang sama sekali oleh undang-undang", "C. Menjadikan bahan bukti tidak sah di mahkamah", "D. Kesalahan menceroboh privasi"], a: "A. Ya, rakaman bukti membantu pihak berkuasa melengkapkan siasatan kes rasuah" },
         { q: "Apakah takrifan integriti bagi seorang ahli perniagaan atau usahawan swasta?", options: ["A. Mematuhi etika perniagaan yang jujur, teltelus, menepati janji kontrak dan menolak jalan pintas rasuah", "B. Mengaut keuntungan dengan pelbagai cara licik", "C. Menipu pelanggan demi margin untung besar", "D. Mengabaikan kualiti produk"], a: "A. Mematuhi etika perniagaan yang jujur, teltelus, menepati janji kontrak dan menolak jalan pintas rasuah" },
         { q: "Adakah individu yang terlepas daripada hukuman rasuah di dunia akan terlepas di akhirat mengikut pegangan agama?", options: ["A. Tidak, balasan dosa rasuah tetap besar di sisi hukum agama", "B. Terlepas sepenuhnya", "C. Dimaafkan jika kaya", "D. Tiada balasan"], a: "A. Tidak, balasan dosa rasuah tetap besar di sisi hukum agama" },
-        { q: "Bolehkah syarikat swasta mengenakan tindakan buang kerja serta-merta terhadap pekerja yang terbukti menerima rasuah?", options: ["A. Ya, selepas melalui proses siasatan dalaman (domestic inquiry) yang sah mengikut undang-undang buruh", "B. Tidak boleh", "C. Mesti menunggu keputusan mahkamah selesai", "D. Diberikan bonus persaraan"], a: "A. Ya, selepas melalui proses siasatan dalaman (domestic inquiry) yang sah mengقرup undang-undang buruh" },
+        { q: "Bolehkah syarikat swasta mengenakan tindakan buang kerja serta-merta terhadap pekerja yang terbukti menerima rasuah?", options: ["A. Ya, selepas melalui proses siasatan dalaman (domestic inquiry) yang sah mengikut undang-undang buruh", "B. Tidak boleh", "C. Mesti menunggu keputusan mahkamah selesai", "D. Diberikan bonus persaraan"], a: "A. Ya, selepas melalui proses siasatan dalaman (domestic inquiry) yang sah mengikut undang-undang buruh" },
         { q: "Apakah tindakan awal apabila mendapati wujud penyelewengan projek pembangunan awam di kawasan kejiranan anda?", options: ["A. Membuat laporan rasmi disertai maklumat lengkap kepada SPRM atau saluran aduan sah", "B. Mendiamkan diri", "C. Meminta bahagian projek juga", "D. Menularkan maklumat palsu tanpa usul periksa"], a: "A. Membuat laporan rasmi disertai maklumat lengkap kepada SPRM atau saluran aduan sah" },
         { q: "Adakah amalan 'orang tengah' (broker) dalam urusan perolehan kerajaan dikawal ketat oleh undang-undang antirasuah?", options: ["A. Ya, bagi mengekang aktiviti salah guna pengaruh dan rasuah perantara", "B. Tidak dikawal langsung", "C. Dibenarkan secara bebas", "D. Digalakkan untuk percepat projek"], a: "A. Ya, bagi mengekang aktiviti salah guna pengaruh dan rasuah perantara" },
         { q: "Bolehkah sesebuah negara menjadi maju dan makmur sekiranya amalan rasuah dibiarkan berleluasa?", options: ["A. Tidak, rasuah adalah barah utama yang melumpuhkan kestabilan dan kemajuan sesebuah negara", "B. Ya, negara lebih cepat maju", "C. Tiada kaitan langsung dengan kemajuan", "D. Mempercepatkan pembangunan fizikal"], a: "A. Tidak, rasuah adalah barah utama yang melumpuhkan kestabilan dan kemajuan sesebuah negara" },
@@ -1026,7 +1129,7 @@
             if (nameInput) {
                 const prizeName = nameInput.value.trim();
                 if (prizeName) {
-                    const words = prizeName.split(/\\s+/);
+                    const words = prizeName.split(/\s+/);
                     if (words.length === 1) {
                         sec.line1 = words[0];
                         sec.line2 = '';
