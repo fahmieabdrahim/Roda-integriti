@@ -511,7 +511,7 @@
             </div>
         </div>
 
-        <p style="font-size: 0.85rem; color:#ccc; margin: 8px 0 4px 0; text-align:left;">2. Tetapan Stok Hadiah:</p>
+        <p style="font-size: 0.85rem; color:#ccc; margin: 8px 0 4px 0; text-align:left;">2. Nama Hadiah & Stok: Boleh Edit</p>
         <div id="stock-inputs-container" style="display: flex; flex-direction: column; gap: 6px; margin-bottom: 12px; text-align: left; max-height: 22vh; overflow-y: auto; padding-right: 4px;"></div>
 
         <div style="display: flex; gap: 8px;">
@@ -520,7 +520,7 @@
         </div>
 
         <div style="font-size: 0.75rem; color: #ffd700; opacity: 0.45; text-align: center; margin-top: 15px;">
-            Dibangunkan oleh fahmie.abdrahim@gmail.com</a>
+            Dibangunkan oleh Bahagian Pendidikan Masyarakat (PENMAS)</a>
         </div>
     </div>
 </div>
@@ -761,12 +761,12 @@
     let currentCorrectAnswer = '';
 
     let sectors = [
-        { line1: "SET ALAT", line2: "TULIS", stock: 0 },
-        { line1: "BUKU", line2: "NOTA", stock: 0 },
-        { line1: "PEN", line2: "", stock: 0 },
-        { line1: "KEY", line2: "CHAIN", stock: 0 },
-        { line1: "TUMBLER", line2: "", stock: 0 },
-        { line1: "HADIAH", line2: "UTAMA", stock: 0 }
+        { line1: "AMANAH", line2: "", stock: 0 },
+        { line1: "TEGAS", line2: "", stock: 0 },
+        { line1: "ADIL", line2: "", stock: 0 },
+        { line1: "PROFESIONAL", line2: "", stock: 0 },
+        { line1: "TELUS", line2: "", stock: 0 },
+        { line1: "INTEGRITI", line2: "", stock: 0 }
     ];
 
     let audioCtx = null;
@@ -960,16 +960,32 @@
             const name = `${sec.line1} ${sec.line2}`.trim();
             const div = document.createElement('div');
             div.style.display = 'flex';
-            div.style.justifyContent = 'space-between';
+            div.style.gap = '8px';
             div.style.alignItems = 'center';
             div.style.background = 'rgba(255,255,255,0.03)';
-            div.style.padding = '6px 10px';
+            div.style.padding = '6px 8px';
             div.style.borderRadius = '8px';
             div.style.border = '1px solid rgba(255,215,0,0.2)';
-            div.innerHTML = `
-                <span style="font-size:0.85rem; font-weight:600; color:#ffd700;">${name}</span>
-                <input type="number" id="stock-input-${idx}" value="${sec.stock}" min="0" style="width:65px; padding:3px 6px; background:rgba(0,0,0,0.5); border:1px solid #ffd700; color:#fff; border-radius:4px; text-align:center; font-weight:bold;">
-            `;
+
+            const nameInput = document.createElement('input');
+            nameInput.type = 'text';
+            nameInput.id = `prize-name-input-${idx}`;
+            nameInput.value = name;
+            nameInput.placeholder = 'Nama hadiah';
+            nameInput.setAttribute('aria-label', `Nama hadiah ${idx + 1}`);
+            nameInput.style.cssText = 'min-width:0; flex:1; padding:6px 7px; background:rgba(0,0,0,0.5); border:1px solid rgba(255,215,0,0.6); color:#fff; border-radius:4px; font-size:0.82rem;';
+
+            const stockInput = document.createElement('input');
+            stockInput.type = 'number';
+            stockInput.id = `stock-input-${idx}`;
+            stockInput.value = sec.stock;
+            stockInput.min = '0';
+            stockInput.title = 'Jumlah stok';
+            stockInput.setAttribute('aria-label', `Stok ${name}`);
+            stockInput.style.cssText = 'width:65px; flex-shrink:0; padding:6px 4px; background:rgba(0,0,0,0.5); border:1px solid #ffd700; color:#fff; border-radius:4px; text-align:center; font-weight:bold;';
+
+            div.appendChild(nameInput);
+            div.appendChild(stockInput);
             container.appendChild(div);
         });
     }
@@ -1004,12 +1020,30 @@
     function saveSettings() {
         activeMode = tempSelectedMode;
         sectors.forEach((sec, idx) => {
-            const input = document.getElementById(`stock-input-${idx}`);
-            if (input) {
-                sec.stock = Math.max(0, parseInt(input.value) || 0);
+            const nameInput = document.getElementById(`prize-name-input-${idx}`);
+            const stockInput = document.getElementById(`stock-input-${idx}`);
+
+            if (nameInput) {
+                const prizeName = nameInput.value.trim();
+                if (prizeName) {
+                    const words = prizeName.split(/\\s+/);
+                    if (words.length === 1) {
+                        sec.line1 = words[0];
+                        sec.line2 = '';
+                    } else {
+                        const splitAt = Math.ceil(words.length / 2);
+                        sec.line1 = words.slice(0, splitAt).join(' ');
+                        sec.line2 = words.slice(splitAt).join(' ');
+                    }
+                }
+            }
+
+            if (stockInput) {
+                sec.stock = Math.max(0, parseInt(stockInput.value, 10) || 0);
             }
         });
         document.getElementById('modal-settings').style.display = 'none';
+        drawWheel();
     }
 
     function spinWheelAction() {
